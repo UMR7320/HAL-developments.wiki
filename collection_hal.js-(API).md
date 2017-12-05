@@ -3,13 +3,10 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 # Fonctions concernant les auteurs
 
 `getMembresBCL(callback_success, callback_error)`
-
-Effectue une requête AJAX sur la base de données "Ressources Humaines" du laboratoire pour récupérer la liste des membres du laboratoire. (Attention: doit obligatoirement opérer sur une URL commençant par http**s**://...)
-
-En cas de succès, la fonction callback_success() est appelée, avec en paramètre la liste des membres du laboratoire.
-
-En cas d'erreur, la fonction callback_error() est appelée, avec en paramètre la valeur -1
-_Cette fonction est utilisée par la page formes_auteurs.html (menu d'administration de la collection HAL)._
+> Effectue une requête AJAX sur la base de données "Ressources Humaines" du laboratoire pour récupérer la liste des membres du laboratoire. (Attention: doit obligatoirement opérer sur une URL commençant par http**s**://...)
+> En cas de succès, la fonction callback_success() est appelée, avec en paramètre la liste des membres du laboratoire.
+> En cas d'erreur, la fonction callback_error() est appelée, avec en paramètre la valeur -1
+> _Cette fonction est utilisée par la page formes_auteurs.html (menu d'administration de la collection HAL)._
 
 `getIdHAL(nom_de_la_collection, author_full_name, callback_success, callback_error)`
 _Fonction typiquement utilisée pour récupérer l'idhal de la personne actuellement connectée sur la plateforme HAL._

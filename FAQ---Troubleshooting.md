@@ -1,4 +1,4 @@
-_Je n'arrive pas à utiliser la fonction "Exporter ma bibliographie" (ça me dit "erreur -3")_
+# Je n'arrive pas à utiliser la fonction "Exporter ma bibliographie" (ça me dit "erreur -3") #
 
 Pour utiliser la fonction d'export individuel de la bibliographie, nous exigeons que la personne aie créé son idhal (afin de fiabiliser le résultat obtenu).
 

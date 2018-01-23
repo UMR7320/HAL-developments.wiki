@@ -6,6 +6,7 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 > Effectue une requête AJAX sur la base de données "Ressources Humaines" du laboratoire pour récupérer la liste des membres du laboratoire. (Attention: doit obligatoirement opérer sur une URL commençant par http**s**://...)
 >
 > En cas de succès, la fonction callback_success() est appelée, avec en paramètre la liste des membres du laboratoire.
+> Cette liste (sous la forme d'un tableau JSON), doit obligatoirement contenir au minimum les champs suivants : nom et prénom. Il est recommandé de fournir également le champ idhal_s (au moins pour ceux qui possèdent un idhal). Les champs date_arrivee et date_depart sont optionnels (ils doivent comporter une date au format ISO, c'est à dire "AAAA-MM-JJ", et permettent alors de distinguer les membres actuels des membres passés).
 >
 > En cas d'erreur, la fonction callback_error() est appelée, avec en paramètre la valeur -1
 >

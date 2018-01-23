@@ -10,6 +10,8 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 >
 > En cas d'erreur, la fonction callback_error() est appelée, avec en paramètre la valeur -1
 >
+> Note: si vous ne souhaitez pas interroger de base de données RH via une requête AJAX, vous devrez alors modifier le corps de cette fonction pour qu'elle récupère la liste des membres du laboratoire depuis une autre source de données. Vous pourriez par exemple remplacer cette requête AJAX par un tableau JSON statique, stocké en dur dans un fichier "membres_de_mon_labo.js" que vous déposeriez dans les ressources de votre Collection HAL (au même endroit que le fichier collection_hal.js) ; auquel cas la fonction getMembresBCL() devrait se contenter de retourner ce tableau JSON. 
+>
 > _Cette fonction est utilisée par la page formes_auteurs.html (menu d'administration de la collection HAL)._
 
 `getIdHAL(nom_de_la_collection, author_full_name, callback_success, callback_error)`

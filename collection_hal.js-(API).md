@@ -2,7 +2,7 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 
 # Fonctions concernant les auteurs
 
-`getMembresBCL(callback_success, callback_error)`
+`getMembresLabo(callback_success, callback_error)`
 > Effectue une requête AJAX sur la base de données "Ressources Humaines" du laboratoire pour récupérer la liste des membres du laboratoire. (Attention: doit obligatoirement opérer sur une URL commençant par http**s**://...)
 >
 > En cas de succès, la fonction callback_success() est appelée, avec en paramètre la liste des membres du laboratoire.
@@ -32,6 +32,26 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 > En cas de gros problème lors des requêtes AJAX (problème de connexion réseau ou autre), la fonction callback_error() est appelée avec comme paramètre un code d'erreur compris entre -1 et -4.
 > 
 > _Cette fonction est utilisée par la page ma_biblio.html (menu Exporter de la collection HAL)._
+
+`searchFormeAuteur(criteres, callback_success, callback_error, limit)`
+> Recherche des formes auteurs dans le référentiel AuréHAL et retourne toutes leurs propriétés.
+> Attention: certaines des formes auteurs retournées peuvent très bien n'être associées à aucune référence bibliographique
+> (scenario classique: références bibliographiques supprimées mais forme auteur conservée car rattachée à un idhal...)
+> C'est donc la bonne fonction à utiliser pour avoir l'exhaustivité des formes auteurs.
+> Qui plus est, contrairement à getFormesAuteurs(), cette fonction permet de récupérer l'idhal associé à chaque forme auteur.
+>
+> Le paramètre criteres doit contenir un objet avec les différents critères souhaités parmi : id, idhal, prenom, nom, email, fullname, structure, status, text (il faut au moins spécifier un critère).
+> Exemples : criteres = {prenom: "alain", nom: "nonyme"}
+>            criteres = {id: 12345}
+> Si plusieurs critères sont précisés, ils seront concaténés avec un ET logique.
+> Le critere "text" est un critère fourre-tout qui cherche dans tous les champs (cf. la doc de l'API du référentiel auteur)
+> Chaque fois que cela est possible, mieux vaut utiliser la combinaison prenom+nom plutôt que fullname.
+> La structure peut être un identifiant numérique (structureId_i) ou un nom (structure_s), mais les acronymes ne sont pas acceptés.
+> Pour l'email, il est possible de donner "@domaine.com" pour rechercher tous les emails d'un domaine,
+> ou bien "un_email@domaine.com" pour rechercher un email bien particulier.
+> En revanche il n'est PAS possible de recherche une partie d'un email (dans HAL, les emails sont hashés en MD5, et on ne peut donc pas faire de recherche approximative, sauf sur la partie nom de domaine)
+>
+> _Cette fonction est utilisée par les pages idhals.html et chercher_forme_auteur.html (menu Admin de la collection HAL)._
 
 `getFormesAuteurs(nom_collection, id_structures, callback_success, callback_error)`
 > Récupère la liste des formes auteurs d'une collection (ou bien la liste des formes auteurs qui sont membres d'un laboratoire possédant une collection)
@@ -63,6 +83,12 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 
 # Fonctions concernant les autres référentiels de AuréHAL
 
+`getHALUser(critere, callback_success, callback_error)`
+> Recherche un compte utilisateur HAL (et non pas une forme auteur !) sur la base d'un critere de recherche (nom, prénom, email, login, ou user_id).
+> Note: pour les recherches par nom+prénom, attention à bien utiliser l'ordre (et la syntaxe) "NOM prenom" (sinon le resultat ne sera pas garanti.), i.e. ne pas mettre d'accents, et mettre le nom de famille en premier.
+>
+> _Cette fonction est utilisée par la page comptes_utilisateur.html (menu Admin de la collection HAL)._
+
 `getJournalID(journal_name, callback_success, callback_error, original_journal_name)`
 > Effectue une requête AJAX dans le référentiel des revues pour rechercher la revue dont le nom est "journal_name", et tente de récupérer son journal_id. En cas de réussite, la fonction callback_success() est appelée avec comme paramètres le journal_id suivi du nom de la revue tel qu'il a été donné lors de l'appel à getJournalID(), suivi d'un tableau contenu les réponses retournées par l'API du référentiel des revues.
 > 
@@ -88,6 +114,10 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 
 # Autres fonctions utilitaires
 
+`getCurrentLanguage(defaultLanguage)`
+> Retourne le code ISO de la langue actuellement sélectionnée dans l'interface de HAL (fr / en / es).
+> Le paramètre defaultLanguage permet de spécifier un code ISO par défaut à utiliser lorsque la détection a échoué.
+ 
 `writeStructures(structures, level, lang)`
 > Génère le code source HTML correspondant à un arbre hiérarchique (ou une forêt d'arbres) de structures et sous-structures.
 > 

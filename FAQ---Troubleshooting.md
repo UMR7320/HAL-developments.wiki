@@ -12,5 +12,7 @@ Si pour vous cela n'a pas fonctionné, cela peut-être que :
 - vous n'avez pas mis comme nom d'utilisateur (lors de la création de votre compte HAL) le même prénom/nom que dans vos formes auteurs (exemples : nom de jeune fille versus nom d'usage, ou bien initiale versus prénom complet)
 - vous avez un nom complet (prénom + nom) qui comportent plusieurs espaces, et du coup le script n'a pas réussi à identifier où se trouve la limite entre le prénom et le nom (exemple : "jean paul de la rivière", ou encore "pierre aurélien georges")
 - il y a un homonyme (une forme auteur associée à un autre idhal que le votre, et qui est homonyme du prénom/nom que vous avez saisi lors de la création de votre compte)
+- dans le profil de votre compte utilisateur HAL, vous avez renseigné un nom d'utilisateur public qui n'est pas votre "prénom nom". => Vous devez retourner dans "Modifier mon profil" et modifier le champ "Votre nom dans HAL (Comment devons-nous vous appeler sur le site et dans les courriels ?)" pour y mettre votre prénom suivi de votre nom (séparés par un espace).
+
 
 Envoyez-moi par email une capture d'écran sur laquelle on peut voir le nom du compte utilisateur HAL tel qu'il s'affiche en haut à droite de l'écran (en lieu et place du bouton "connexion") et je vous dirais exactement pourquoi cela ne fonctionne pas avec votre compte.

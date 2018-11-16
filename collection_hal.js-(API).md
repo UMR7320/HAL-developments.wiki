@@ -1,5 +1,23 @@
 Le fichier collection_hal.js contient un certain nombre de primitives écrites en Javascript pour manipuler des objets sur la plateforme HAL : 
 
+# Fonctions concernant l'utilisateur actuellement connecté sur HAL
+`currentUser.is_connected()`
+> Retourne un booléen à vrai si l'internaute s'est déjà authentifié sur la plateforme HAL, faux sinon.
+>
+> _Cette fonction est utilisée par la page ma_biblio.html (menu Exporter de la collection HAL)._
+
+`currentUser.screen_name()`
+> Retourne le texte qui est affiché en haut à droite de l'écran lorsque l'utilisateur est connecté (ou chaîne vide sinon)
+> Attention: ce n'est pas nécessairement son nom (car ce champ est personnalisable via la rubrique "mon profil")
+
+`currentUser.retrieve(callback)`
+> Effectue une requête HTTP afin de récupérer les informations suivantes : currentUser.firstname, currentUser.lastname, currentUser.login, currentUser.idhal_s, currentUser.email, currentUser.title (ces variables sont utilisables au sein de la fonction callback qui est appelée à l'issue de cette requête HTTP)
+>
+> _Cette fonction est utilisée par la page ma_biblio.html (menu Exporter de la collection HAL)._
+
+`currentUser.retrieve_idhal(callback)`
+> Effectue une requête HTTP afin de récupérer les informations suivantes : currentUser.idhal_i, currentUser.idhal_s (ces variables sont utilisables au sein de la fonction callback qui est appelée à l'issue de cette requête HTTP)
+
 # Fonctions concernant les auteurs
 
 `getMembresLabo(callback_success, callback_error)`

@@ -107,6 +107,12 @@ Le fichier collection_hal.js contient un certain nombre de primitives écrites e
 >
 > _Cette fonction est utilisée par la page comptes_utilisateur.html (menu Admin de la collection HAL)._
 
+`getHALUserStats(user_id, callback_success, callback_error, collection)`
+> Retourne des statistiques concernant les dépôts HAL effectués par un compte utilisateur (user_id), à savoir : total du nbre de dépôts réalisés dans HAL, date et heure du premier et du dernier dépôt, et liste de toutes les dates auxquelles un ou plusieurs dépôts ont été réalisés par cet utilisateur
+> Note: en cas de besoin, le user_id peut être obtenu via un appel à la fonction getHALUser().
+>
+> _Cette fonction est utilisée par la page comptes_utilisateur.html (menu Admin de la collection HAL)._
+
 `getJournalID(journal_name, callback_success, callback_error, original_journal_name)`
 > Effectue une requête AJAX dans le référentiel des revues pour rechercher la revue dont le nom est "journal_name", et tente de récupérer son journal_id. En cas de réussite, la fonction callback_success() est appelée avec comme paramètres le journal_id suivi du nom de la revue tel qu'il a été donné lors de l'appel à getJournalID(), suivi d'un tableau contenu les réponses retournées par l'API du référentiel des revues.
 > 
